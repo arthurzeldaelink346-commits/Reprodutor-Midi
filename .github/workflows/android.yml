@@ -27,6 +27,23 @@ jobs:
           cache: true
       - name: Generate Android platform files
         run: flutter create --platforms=android --org com.timbreflow .
+      - name: Set Android compile SDK
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          candidates = [Path('android/app/build.gradle.kts'), Path('android/app/build.gradle')]
+          for path in candidates:
+              if not path.exists():
+                  continue
+              content = path.read_text()
+              content = content.replace('compileSdk = flutter.compileSdkVersion', 'compileSdk = 36')
+              content = content.replace('compileSdkVersion flutter.compileSdkVersion', 'compileSdkVersion 36')
+              path.write_text(content)
+              print(f'Updated {path}')
+              break
+          else:
+              raise SystemExit('Could not find Android app Gradle file')
+          PY
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze
