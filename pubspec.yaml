@@ -9,7 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_midi_pro: ^4.0.4
+  flutter_midi_pro: ^4.0.17
   file_picker: ^8.3.7
   shared_preferences: ^2.5.3
 
